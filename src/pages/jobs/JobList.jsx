@@ -22,10 +22,10 @@ const statusLabels = {
     completed: 'Completed',
     closed: 'Closed',
 };
-const priorityColors = {
-    high: 'bg-red-100 text-red-700',
-    medium: 'bg-amber-100 text-amber-700',
-    low: 'bg-emerald-100 text-emerald-700',
+const priorityVariants = {
+    high: 'priority_high',
+    medium: 'priority_medium',
+    low: 'priority_low',
 };
 const columns = ['raised', 'assigned', 'in_progress', 'completed', 'closed'];
 export default function JobList() {
@@ -60,7 +60,7 @@ export default function JobList() {
     };
     return (<div className="space-y-6">
       {/* Filters */}
-      <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+      <div className="glass rounded-2xl px-4 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
         <div className="flex flex-wrap gap-3 flex-1">
           <div className="relative w-full sm:w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"/>
@@ -110,7 +110,7 @@ export default function JobList() {
           </Select>
         </div>
         <div className="flex gap-2">
-          <div className="flex bg-white border rounded-lg p-1">
+          <div className="glass rounded-2xl p-1.5 flex gap-1">
             <Button variant={viewMode === 'kanban' ? 'secondary' : 'ghost'} size="sm" onClick={() => setViewMode('kanban')}>
               <LayoutGrid className="w-4 h-4 mr-1"/>
               Kanban
@@ -130,11 +130,11 @@ export default function JobList() {
       {/* Kanban View */}
       {viewMode === 'kanban' ? (<div className="flex gap-4 overflow-x-auto pb-4">
           {columns.map(status => (<div key={status} className="min-w-[300px] flex-1">
-              <div className={cn("flex items-center justify-between p-3 rounded-t-lg border-t-2", status === 'raised' ? 'border-t-amber-400 bg-amber-50/50' :
-                    status === 'assigned' ? 'border-t-blue-400 bg-blue-50/50' :
-                        status === 'in_progress' ? 'border-t-purple-400 bg-purple-50/50' :
-                            status === 'completed' ? 'border-t-emerald-400 bg-emerald-50/50' :
-                                'border-t-gray-400 bg-gray-50/50')}>
+              <div className={cn("glass flex items-center justify-between p-3 rounded-t-2xl border-t-2", status === 'raised' ? 'border-t-amber-400' :
+                    status === 'assigned' ? 'border-t-blue-400' :
+                        status === 'in_progress' ? 'border-t-purple-400' :
+                            status === 'completed' ? 'border-t-emerald-400' :
+                                'border-t-gray-400')}>
                 <div className="flex items-center gap-2">
                   <h3 className="font-semibold text-sm">{statusLabels[status]}</h3>
                   <Badge variant="secondary" className="text-xs">
@@ -143,13 +143,13 @@ export default function JobList() {
                 </div>
                 <GripVertical className="w-4 h-4 text-gray-400"/>
               </div>
-              <div className="bg-gray-100 p-3 rounded-b-lg min-h-[400px] space-y-3">
-                {jobsByStatus[status].map(job => (<Card key={job.id} className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => navigate(`/jobs/${job.id}`)}>
+              <div className="glass-card p-3 rounded-b-2xl min-h-[400px] space-y-3">
+                {jobsByStatus[status].map(job => (<Card key={job.id} className="cursor-pointer hover-lift" onClick={() => navigate(`/jobs/${job.id}`)}>
                     <CardContent className="p-4">
                       <div className="flex items-start justify-between mb-2">
                         <span className="font-mono text-xs text-gray-500">{job.jobId}</span>
-                        <Badge className={cn("text-xs", priorityColors[job.priority])}>
-                          {job.priority}
+                        <Badge className="text-xs" variant={priorityVariants[job.priority]}>
+                          {job.priority.toUpperCase()}
                         </Badge>
                       </div>
                       <h4 className="font-medium text-sm mb-3 line-clamp-2">{job.title}</h4>
@@ -179,24 +179,23 @@ export default function JobList() {
             </div>))}
         </div>) : (
         /* Table View */
-        <Card>
-          <CardContent className="p-0">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
-                  <tr className="border-b bg-gray-50">
-                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Job ID</th>
-                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Title</th>
-                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Client</th>
-                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Technician</th>
-                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Type</th>
-                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Status</th>
-                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Priority</th>
-                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Due Date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredJobs.map((job) => (<tr key={job.id} className="border-b hover:bg-gray-50 cursor-pointer" onClick={() => navigate(`/jobs/${job.id}`)}>
+        <div className="glass-card rounded-2xl overflow-hidden p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="sticky top-0 z-10 bg-[rgb(var(--glass-surface-rgb)/0.30)] backdrop-blur-lg backdrop-saturate-150 border-b border-white/20 [&_tr]:border-0">
+                <tr>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Job ID</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Title</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Client</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Technician</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Type</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Status</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Priority</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Due Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredJobs.map((job) => (<tr key={job.id} className="glass-table-row cursor-pointer" onClick={() => navigate(`/jobs/${job.id}`)}>
                       <td className="py-3 px-4 font-mono text-sm">{job.jobId}</td>
                       <td className="py-3 px-4 text-sm">{job.title}</td>
                       <td className="py-3 px-4 text-sm">{job.clientName}</td>
@@ -212,8 +211,8 @@ export default function JobList() {
                         </Badge>
                       </td>
                       <td className="py-3 px-4">
-                        <Badge className={cn("text-xs", priorityColors[job.priority])}>
-                          {job.priority}
+                        <Badge className="text-xs" variant={priorityVariants[job.priority]}>
+                          {job.priority.toUpperCase()}
                         </Badge>
                       </td>
                       <td className="py-3 px-4 text-sm">
@@ -222,11 +221,10 @@ export default function JobList() {
                         </span>
                       </td>
                     </tr>))}
-                </tbody>
-              </table>
-            </div>
-          </CardContent>
-        </Card>)}
+              </tbody>
+            </table>
+          </div>
+        </div>)}
 
       {filteredJobs.length === 0 && (<div className="text-center py-12">
           <ClipboardList className="w-16 h-16 mx-auto mb-4 text-gray-300"/>

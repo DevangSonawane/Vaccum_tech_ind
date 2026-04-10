@@ -121,7 +121,7 @@ export default function AMCDetail() {
             </div>
             {amc.terms && (<div className="pt-4 border-t">
                 <p className="text-sm text-gray-500 mb-2">Terms & Conditions</p>
-                <p className="text-sm text-gray-700 bg-gray-50 p-3 rounded-lg">{amc.terms}</p>
+                <p className="text-sm text-gray-700 glass p-3 rounded-xl">{amc.terms}</p>
               </div>)}
           </CardContent>
         </Card>
@@ -183,7 +183,7 @@ export default function AMCDetail() {
                 </tr>
               </thead>
               <tbody>
-                {amc.visits.map((visit) => (<tr key={visit.visitNo} className="border-b hover:bg-gray-50">
+                {amc.visits.map((visit) => (<tr key={visit.visitNo} className="glass-table-row">
                     <td className="py-3 px-2 text-sm">{visit.visitNo}</td>
                     <td className="py-3 px-2 text-sm">{visit.scheduledDate}</td>
                     <td className="py-3 px-2 text-sm">{visit.actualDate || '-'}</td>

@@ -53,8 +53,8 @@ export default function TechnicianList() {
                 <p className="text-sm text-gray-500">Total Technicians</p>
                 <p className="text-3xl font-bold text-gray-900">{totalTechnicians}</p>
               </div>
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                <Wrench className="w-6 h-6 text-blue-600"/>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-amber-500 to-orange-400 shadow-[0_4px_14px_rgb(0,0,0,0.15),inset_0_1px_0_rgb(255,255,255,0.25)] ring-1 ring-white/20">
+                <Wrench className="w-6 h-6 text-white drop-shadow-sm" />
               </div>
             </div>
           </CardContent>
@@ -66,8 +66,8 @@ export default function TechnicianList() {
                 <p className="text-sm text-gray-500">Active Today</p>
                 <p className="text-3xl font-bold text-gray-900">{activeToday}</p>
               </div>
-              <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
-                <UserCheck className="w-6 h-6 text-emerald-600"/>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-emerald-500 to-teal-400 shadow-[0_4px_14px_rgb(0,0,0,0.15),inset_0_1px_0_rgb(255,255,255,0.25)] ring-1 ring-white/20">
+                <UserCheck className="w-6 h-6 text-white drop-shadow-sm" />
               </div>
             </div>
           </CardContent>
@@ -79,8 +79,8 @@ export default function TechnicianList() {
                 <p className="text-sm text-gray-500">On Job Right Now</p>
                 <p className="text-3xl font-bold text-gray-900">{onJobNow}</p>
               </div>
-              <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">
-                <Clock className="w-6 h-6 text-amber-600"/>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-sky-500 to-blue-400 shadow-[0_4px_14px_rgb(0,0,0,0.15),inset_0_1px_0_rgb(255,255,255,0.25)] ring-1 ring-white/20">
+                <Clock className="w-6 h-6 text-white drop-shadow-sm" />
               </div>
             </div>
           </CardContent>
@@ -88,7 +88,7 @@ export default function TechnicianList() {
       </div>
 
       {/* Header with Filters */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div className="glass rounded-2xl px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="flex flex-col sm:flex-row gap-3 flex-1">
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"/>
@@ -179,7 +179,7 @@ export default function TechnicianList() {
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">Notes</label>
-                <textarea className="w-full min-h-[80px] px-3 py-2 border rounded-md text-sm" placeholder="Additional notes..."/>
+                <textarea className="glass-input w-full min-h-[80px] px-4 py-2 rounded-xl text-sm text-foreground placeholder:text-muted-foreground/60 outline-none" placeholder="Additional notes..."/>
               </div>
               <div className="flex justify-end gap-3 pt-4">
                 <Button variant="outline" onClick={() => setIsAddModalOpen(false)}>
@@ -196,7 +196,7 @@ export default function TechnicianList() {
 
       {/* Technician Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-        {filteredTechnicians.map((tech) => (<Card key={tech.id} className="hover:shadow-lg transition-shadow">
+        {filteredTechnicians.map((tech) => (<Card key={tech.id} className="hover-lift">
             <CardContent className="p-5">
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
@@ -226,7 +226,7 @@ export default function TechnicianList() {
               </div>
 
               <div className="flex flex-wrap gap-1.5 mb-4">
-                {tech.skills.map((skill) => (<Badge key={skill} variant="secondary" className="text-xs bg-gray-100">
+                {tech.skills.map((skill) => (<Badge key={skill} variant="glass" className="text-xs">
                     {skill}
                   </Badge>))}
               </div>

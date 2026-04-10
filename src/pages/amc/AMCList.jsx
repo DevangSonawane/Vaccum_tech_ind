@@ -33,8 +33,8 @@ export default function AMCList() {
                 <p className="text-sm text-gray-500">Total AMC Clients</p>
                 <p className="text-3xl font-bold text-gray-900">{totalAMC}</p>
               </div>
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                <Calendar className="w-6 h-6 text-blue-600"/>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-teal-500 to-cyan-400 shadow-[0_4px_14px_rgb(0,0,0,0.15),inset_0_1px_0_rgb(255,255,255,0.25)] ring-1 ring-white/20">
+                <Calendar className="w-6 h-6 text-white drop-shadow-sm" />
               </div>
             </div>
           </CardContent>
@@ -46,8 +46,8 @@ export default function AMCList() {
                 <p className="text-sm text-gray-500">Expiring This Month</p>
                 <p className="text-3xl font-bold text-amber-600">{expiringThisMonth}</p>
               </div>
-              <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">
-                <Clock className="w-6 h-6 text-amber-600"/>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-amber-500 to-orange-400 shadow-[0_4px_14px_rgb(0,0,0,0.15),inset_0_1px_0_rgb(255,255,255,0.25)] ring-1 ring-white/20">
+                <Clock className="w-6 h-6 text-white drop-shadow-sm" />
               </div>
             </div>
           </CardContent>
@@ -59,8 +59,8 @@ export default function AMCList() {
                 <p className="text-sm text-gray-500">Expired</p>
                 <p className="text-3xl font-bold text-red-600">{expired}</p>
               </div>
-              <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
-                <XCircle className="w-6 h-6 text-red-600"/>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-red-500 to-pink-400 shadow-[0_4px_14px_rgb(0,0,0,0.15),inset_0_1px_0_rgb(255,255,255,0.25)] ring-1 ring-white/20">
+                <XCircle className="w-6 h-6 text-white drop-shadow-sm" />
               </div>
             </div>
           </CardContent>
@@ -72,8 +72,8 @@ export default function AMCList() {
                 <p className="text-sm text-gray-500">Due This Week</p>
                 <p className="text-3xl font-bold text-purple-600">2</p>
               </div>
-              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                <AlertTriangle className="w-6 h-6 text-purple-600"/>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-indigo-500 to-blue-400 shadow-[0_4px_14px_rgb(0,0,0,0.15),inset_0_1px_0_rgb(255,255,255,0.25)] ring-1 ring-white/20">
+                <AlertTriangle className="w-6 h-6 text-white drop-shadow-sm" />
               </div>
             </div>
           </CardContent>
@@ -81,7 +81,7 @@ export default function AMCList() {
       </div>
 
       {/* Header with Filters */}
-      <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+      <div className="glass rounded-2xl px-4 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
         <div className="flex flex-wrap gap-3 flex-1">
           <div className="relative w-full sm:w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"/>
@@ -107,24 +107,23 @@ export default function AMCList() {
       </div>
 
       {/* AMC Table */}
-      <Card>
-        <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b bg-gray-50">
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">AMC ID</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Client</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Equipment</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Period</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Visits</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Next Visit</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Status</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredAMCs.map((amc) => (<tr key={amc.id} className={cn("border-b hover:bg-gray-50 cursor-pointer", amc.status === 'expired' && "bg-red-50", amc.status === 'expiring_soon' && "bg-amber-50")} onClick={() => navigate(`/amc/${amc.id}`)}>
+      <div className="glass-card rounded-2xl overflow-hidden p-0">
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="sticky top-0 z-10 bg-[rgb(var(--glass-surface-rgb)/0.30)] backdrop-blur-lg backdrop-saturate-150 border-b border-white/20 [&_tr]:border-0">
+              <tr>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">AMC ID</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Client</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Equipment</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Period</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Visits</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Next Visit</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Status</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredAMCs.map((amc) => (<tr key={amc.id} className={cn("glass-table-row cursor-pointer", amc.status === 'expired' && "bg-red-500/5", amc.status === 'expiring_soon' && "bg-amber-500/5")} onClick={() => navigate(`/amc/${amc.id}`)}>
                     <td className="py-3 px-4 font-mono text-sm">{amc.amcId}</td>
                     <td className="py-3 px-4 text-sm">{amc.clientName}</td>
                     <td className="py-3 px-4 text-sm text-gray-600 line-clamp-1">{amc.equipment}</td>
@@ -153,11 +152,10 @@ export default function AMCList() {
                       </div>
                     </td>
                   </tr>))}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
       {filteredAMCs.length === 0 && (<div className="text-center py-12">
           <Calendar className="w-16 h-16 mx-auto mb-4 text-gray-300"/>

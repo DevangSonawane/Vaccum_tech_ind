@@ -48,8 +48,8 @@ export default function ServiceReportList() {
                 <p className="text-sm text-gray-500">Total Reports</p>
                 <p className="text-3xl font-bold text-gray-900">{totalReports}</p>
               </div>
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                <FileText className="w-6 h-6 text-blue-600"/>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-emerald-500 to-teal-400 shadow-[0_4px_14px_rgb(0,0,0,0.15),inset_0_1px_0_rgb(255,255,255,0.25)] ring-1 ring-white/20">
+                <FileText className="w-6 h-6 text-white drop-shadow-sm" />
               </div>
             </div>
           </CardContent>
@@ -61,8 +61,8 @@ export default function ServiceReportList() {
                 <p className="text-sm text-gray-500">Pending Review</p>
                 <p className="text-3xl font-bold text-amber-600">{pendingReview}</p>
               </div>
-              <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">
-                <Clock className="w-6 h-6 text-amber-600"/>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-amber-500 to-orange-400 shadow-[0_4px_14px_rgb(0,0,0,0.15),inset_0_1px_0_rgb(255,255,255,0.25)] ring-1 ring-white/20">
+                <Clock className="w-6 h-6 text-white drop-shadow-sm" />
               </div>
             </div>
           </CardContent>
@@ -74,8 +74,8 @@ export default function ServiceReportList() {
                 <p className="text-sm text-gray-500">Approved This Month</p>
                 <p className="text-3xl font-bold text-emerald-600">{approvedThisMonth}</p>
               </div>
-              <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
-                <CheckCircle className="w-6 h-6 text-emerald-600"/>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-sky-500 to-blue-400 shadow-[0_4px_14px_rgb(0,0,0,0.15),inset_0_1px_0_rgb(255,255,255,0.25)] ring-1 ring-white/20">
+                <CheckCircle className="w-6 h-6 text-white drop-shadow-sm" />
               </div>
             </div>
           </CardContent>
@@ -83,7 +83,7 @@ export default function ServiceReportList() {
       </div>
 
       {/* Header with Filters */}
-      <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+      <div className="glass rounded-2xl px-4 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
         <div className="flex flex-wrap gap-3 flex-1">
           <div className="relative w-full sm:w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"/>
@@ -130,23 +130,22 @@ export default function ServiceReportList() {
       </div>
 
       {/* Reports Table */}
-      <Card>
-        <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b bg-gray-50">
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Report ID</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Job ID</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Client</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Technician</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Date</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Status</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredReports.map((report) => (<tr key={report.id} className="border-b hover:bg-gray-50">
+      <div className="glass-card rounded-2xl overflow-hidden p-0">
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="sticky top-0 z-10 bg-[rgb(var(--glass-surface-rgb)/0.30)] backdrop-blur-lg backdrop-saturate-150 border-b border-white/20 [&_tr]:border-0">
+              <tr>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Report ID</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Job ID</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Client</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Technician</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Date</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Status</th>
+                <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredReports.map((report) => (<tr key={report.id} className="glass-table-row">
                     <td className="py-3 px-4 font-mono text-sm">{report.reportId}</td>
                     <td className="py-3 px-4 font-mono text-sm">{report.jobId}</td>
                     <td className="py-3 px-4 text-sm">{report.clientName}</td>
@@ -171,11 +170,10 @@ export default function ServiceReportList() {
                       </div>
                     </td>
                   </tr>))}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
       {filteredReports.length === 0 && (<div className="text-center py-12">
           <FileText className="w-16 h-16 mx-auto mb-4 text-gray-300"/>

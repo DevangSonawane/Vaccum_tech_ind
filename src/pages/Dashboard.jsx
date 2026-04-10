@@ -55,7 +55,7 @@ export default function Dashboard() {
             title: 'Total Active Jobs',
             value: mockDashboardStats.totalActiveJobs,
             icon: ClipboardList,
-            color: 'bg-blue-500',
+            iconGradient: 'from-sky-500 to-blue-400',
             trend: { value: 12, direction: 'up' },
             link: '/jobs',
         },
@@ -63,7 +63,7 @@ export default function Dashboard() {
             title: 'Jobs Completed This Month',
             value: mockDashboardStats.jobsCompletedThisMonth,
             icon: CheckCircle,
-            color: 'bg-emerald-500',
+            iconGradient: 'from-emerald-500 to-teal-400',
             trend: { value: 8, direction: 'up' },
             link: '/jobs',
         },
@@ -71,7 +71,7 @@ export default function Dashboard() {
             title: 'Total Clients',
             value: mockDashboardStats.totalClients,
             icon: Users,
-            color: 'bg-purple-500',
+            iconGradient: 'from-violet-500 to-purple-400',
             trend: { value: 2, direction: 'up' },
             link: '/clients',
         },
@@ -79,7 +79,7 @@ export default function Dashboard() {
             title: 'AMC Renewals Due',
             value: mockDashboardStats.amcRenewalsDue,
             icon: Calendar,
-            color: 'bg-amber-500',
+            iconGradient: 'from-teal-500 to-cyan-400',
             alert: mockDashboardStats.amcRenewalsDue > 0,
             link: '/amc',
         },
@@ -87,171 +87,182 @@ export default function Dashboard() {
             title: 'Technicians On Job',
             value: mockDashboardStats.techniciansOnJob,
             icon: Wrench,
-            color: 'bg-teal-500',
+            iconGradient: 'from-amber-500 to-orange-400',
             link: '/technicians',
         },
     ];
     return (<div className="space-y-6">
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {kpiCards.map((card) => (<Card key={card.title} className={cn("cursor-pointer hover-lift", card.alert && "border-amber-300")} onClick={() => navigate(card.link)}>
-            <CardContent className="p-5">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground font-medium">{card.title}</p>
-                  <p className="text-3xl font-bold text-foreground mt-2">{card.value}</p>
-                  {card.trend && (<div className="flex items-center gap-1 mt-2">
-                      {card.trend.direction === 'up' ? (<TrendingUp className="w-4 h-4 text-emerald-500"/>) : (<TrendingDown className="w-4 h-4 text-red-500"/>)}
-                      <span className={cn("text-xs font-medium", card.trend.direction === 'up' ? 'text-emerald-600' : 'text-red-600')}>
-                        {card.trend.value}%
-                      </span>
-                      <span className="text-xs text-muted-foreground/70">vs last month</span>
-                    </div>)}
-                  {card.alert && (<div className="flex items-center gap-1 mt-2">
-                      <AlertTriangle className="w-4 h-4 text-amber-500"/>
-                      <span className="text-xs text-amber-600 font-medium">Action needed</span>
-                    </div>)}
-                </div>
-                <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center", card.color)}>
-                  <card.icon className="w-6 h-6 text-white"/>
-                </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 glass-stagger">
+        {kpiCards.map((card) => {
+            const Icon = card.icon;
+            const isUp = card.trend?.direction === 'up';
+            return (<div key={card.title} role="button" tabIndex={0} onClick={() => navigate(card.link)} onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        navigate(card.link);
+                    }
+                }} className={cn("glass-card glass-glow glass-specular", "p-5 rounded-2xl flex items-start justify-between gap-4", "hover:shadow-[var(--glass-shadow-xl)] transition-all duration-300 cursor-pointer", card.alert && "border-amber-300")}>
+              <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0", "bg-gradient-to-br", card.iconGradient, "shadow-[0_4px_16px_rgb(0,0,0,0.15),inset_0_1px_0_rgb(255,255,255,0.30)]", "ring-1 ring-white/20")}>
+                <Icon className="w-6 h-6 text-white drop-shadow-sm" />
               </div>
-            </CardContent>
-          </Card>))}
+
+              <div className="text-right">
+                <p className="text-3xl font-black tabular-nums tracking-tighter">{card.value}</p>
+                <p className="text-xs text-muted-foreground/70 font-medium mt-0.5">{card.title}</p>
+
+                {card.trend && (<span className={cn("inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full text-xs font-medium", isUp
+                        ? "bg-emerald-500/12 text-emerald-700 border border-emerald-400/20 backdrop-blur-sm"
+                        : "bg-red-500/12 text-red-700 border border-red-400/20 backdrop-blur-sm")}>
+                    {isUp ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+                    {isUp ? '+' : '-'}
+                    {card.trend.value}%
+                  </span>)}
+
+                {card.alert && (<span className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-500/12 text-amber-800 border border-amber-400/20 backdrop-blur-sm">
+                    <AlertTriangle className="w-3 h-3" />
+                    Action needed
+                  </span>)}
+              </div>
+            </div>);
+        })}
       </div>
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Jobs by Status Chart */}
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-lg font-semibold">Jobs by Status (Last 30 Days)</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={mockJobStatusCounts}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB"/>
-                  <XAxis dataKey="status" tickFormatter={(value) => statusLabels[value] || value} tick={{ fontSize: 12 }}/>
-                  <YAxis tick={{ fontSize: 12 }}/>
-                  <Tooltip formatter={(value, name, props) => [
+        <div className="glass-card rounded-2xl p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-semibold text-foreground/90 tracking-wide uppercase">Jobs by Status</h2>
+            <span className="text-xs text-muted-foreground/70 font-medium">Last 30 days</span>
+          </div>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={mockJobStatusCounts}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--glass-surface-rgb) / 0.12)" />
+                <XAxis dataKey="status" tickFormatter={(value) => statusLabels[value] || value} tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
+                <Tooltip contentStyle={{
+            background: "rgb(var(--glass-surface-rgb) / 0.82)",
+            backdropFilter: "blur(24px) saturate(180%)",
+            border: "1px solid rgb(255 255 255 / var(--glass-border-alpha-strong))",
+            borderRadius: "12px",
+            boxShadow: "0 8px 32px rgb(0 0 0 / 0.12)",
+        }} formatter={(value, name, props) => [
             value,
-            statusLabels[props.payload.status] || props.payload.status
-        ]} labelFormatter={(label) => statusLabels[label] || label}/>
-                  <Bar dataKey="count" radius={[4, 4, 0, 0]}>
-                    {mockJobStatusCounts.map((entry, index) => (<Cell key={`cell-${index}`} fill={entry.status === 'raised' ? '#F59E0B' :
-                entry.status === 'assigned' ? '#3B82F6' :
-                    entry.status === 'in_progress' ? '#8B5CF6' :
-                        entry.status === 'completed' ? '#10B981' :
-                            '#6B7280'}/>))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </CardContent>
-        </Card>
+            statusLabels[props.payload.status] || props.payload.status,
+        ]} labelFormatter={(label) => statusLabels[label] || label} />
+                <Bar dataKey="count" radius={[6, 6, 0, 0]}>
+                  {mockJobStatusCounts.map((entry, index) => (<Cell key={`cell-${index}`} fill={entry.status === 'raised' ? '#F59E0B' :
+                        entry.status === 'assigned' ? '#3B82F6' :
+                            entry.status === 'in_progress' ? '#8B5CF6' :
+                                entry.status === 'completed' ? '#10B981' :
+                                    '#6B7280'} />))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
 
         {/* Job Types Pie Chart */}
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-lg font-semibold">Job Types Breakdown</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie data={mockJobTypeCounts} cx="50%" cy="50%" innerRadius={60} outerRadius={100} paddingAngle={2} dataKey="count">
-                    {mockJobTypeCounts.map((entry, index) => (<Cell key={`cell-${index}`} fill={jobTypeColors[entry.type] || '#6B7280'}/>))}
-                  </Pie>
-                  <Tooltip formatter={(value, name, props) => [
+        <div className="glass-card rounded-2xl p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-semibold text-foreground/90 tracking-wide uppercase">Job Types</h2>
+            <span className="text-xs text-muted-foreground/70 font-medium">Breakdown</span>
+          </div>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie data={mockJobTypeCounts} cx="50%" cy="50%" innerRadius={60} outerRadius={100} paddingAngle={2} dataKey="count">
+                  {mockJobTypeCounts.map((entry, index) => (<Cell key={`cell-${index}`} fill={jobTypeColors[entry.type] || '#6B7280'} />))}
+                </Pie>
+                <Tooltip contentStyle={{
+            background: "rgb(var(--glass-surface-rgb) / 0.82)",
+            backdropFilter: "blur(24px) saturate(180%)",
+            border: "1px solid rgb(255 255 255 / var(--glass-border-alpha-strong))",
+            borderRadius: "12px",
+            boxShadow: "0 8px 32px rgb(0 0 0 / 0.12)",
+        }} formatter={(value, name, props) => [
             value,
-            jobTypeLabels[props.payload.type] || props.payload.type
-        ]}/>
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="flex flex-wrap justify-center gap-3 mt-4">
-              {mockJobTypeCounts.map((item) => (<div key={item.type} className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full" style={{ backgroundColor: jobTypeColors[item.type] }}/>
-                  <span className="text-xs text-gray-600">
-                    {jobTypeLabels[item.type]} ({item.count})
-                  </span>
-                </div>))}
-            </div>
-          </CardContent>
-        </Card>
+            jobTypeLabels[props.payload.type] || props.payload.type,
+        ]} />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="flex flex-wrap justify-center gap-3 mt-4">
+            {mockJobTypeCounts.map((item) => (<div key={item.type} className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: jobTypeColors[item.type] }} />
+                <span className="text-xs text-muted-foreground/70 font-medium">
+                  {jobTypeLabels[item.type]} ({item.count})
+                </span>
+              </div>))}
+          </div>
+        </div>
       </div>
 
       {/* Third Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Jobs */}
-        <Card className="lg:col-span-2">
-          <CardHeader className="pb-2 flex flex-row items-center justify-between">
-            <CardTitle className="text-lg font-semibold">Recent Jobs</CardTitle>
-            <Button variant="ghost" size="sm" className="text-teal-600" onClick={() => navigate('/jobs')}>
-              View All <ArrowRight className="w-4 h-4 ml-1"/>
+        <div className="glass-card rounded-2xl overflow-hidden p-0 lg:col-span-2">
+          <div className="px-5 py-4 flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-foreground/90 tracking-wide uppercase">Recent Jobs</h2>
+            <Button variant="ghost" size="sm" className="text-teal-600 glass-button rounded-xl" onClick={() => navigate('/jobs')}>
+              View All <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
-          </CardHeader>
-          <CardContent>
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
-                  <tr className="border-b border-border/60">
-                    <th className="text-left py-3 px-2 text-xs font-medium text-muted-foreground uppercase">Job ID</th>
-                    <th className="text-left py-3 px-2 text-xs font-medium text-muted-foreground uppercase">Client</th>
-                    <th className="text-left py-3 px-2 text-xs font-medium text-muted-foreground uppercase">Technician</th>
-                    <th className="text-left py-3 px-2 text-xs font-medium text-muted-foreground uppercase">Status</th>
-                    <th className="text-left py-3 px-2 text-xs font-medium text-muted-foreground uppercase">Due Date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {recentJobs.map((job) => (<tr key={job.id} className="border-b border-border/60 hover:bg-muted/40 cursor-pointer transition-colors" onClick={() => navigate(`/jobs/${job.id}`)}>
-                      <td className="py-3 px-2 font-mono text-sm">{job.jobId}</td>
-                      <td className="py-3 px-2 text-sm">{job.clientName}</td>
-                      <td className="py-3 px-2 text-sm">{job.technicianName || '-'}</td>
-                      <td className="py-3 px-2">
-                        <Badge className={cn("text-xs", statusColors[job.status])}>
-                          {statusLabels[job.status]}
-                        </Badge>
-                      </td>
-                      <td className="py-3 px-2 text-sm text-muted-foreground">{job.dueDate || '-'}</td>
-                    </tr>))}
-                </tbody>
-              </table>
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="sticky top-0 z-10 bg-[rgb(var(--glass-surface-rgb)/0.30)] backdrop-blur-lg backdrop-saturate-150 border-b border-white/20 [&_tr]:border-0">
+                <tr>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Job ID</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Client</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Technician</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Status</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">Due Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recentJobs.map((job) => (<tr key={job.id} className="glass-table-row cursor-pointer" onClick={() => navigate(`/jobs/${job.id}`)}>
+                    <td className="py-3 px-4 font-mono text-sm">{job.jobId}</td>
+                    <td className="py-3 px-4 text-sm">{job.clientName}</td>
+                    <td className="py-3 px-4 text-sm">{job.technicianName || '-'}</td>
+                    <td className="py-3 px-4">
+                      <Badge className={cn("text-xs", statusColors[job.status])}>{statusLabels[job.status]}</Badge>
+                    </td>
+                    <td className="py-3 px-4 text-sm text-muted-foreground">{job.dueDate || '-'}</td>
+                  </tr>))}
+              </tbody>
+            </table>
+          </div>
+        </div>
 
         {/* Recent Activity */}
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-lg font-semibold">Recent Activity</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4 max-h-80 overflow-y-auto">
-              {recentActivity.map((log) => (<div key={log.id} className="flex gap-3">
-                  <div className="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center flex-shrink-0">
-                    <Clock className="w-4 h-4 text-teal-600"/>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm text-foreground">
-                      <span className="font-medium">{log.userName}</span>
-                      {' '}{log.action.replace('_', ' ')}{' '}
-                      <span className="font-medium">{log.entityName}</span>
-                    </p>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      {new Date(log.timestamp).toLocaleString('en-IN', {
-                day: 'numeric',
-                month: 'short',
-                hour: '2-digit',
-                minute: '2-digit',
-            })}
-                    </p>
-                  </div>
-                </div>))}
-            </div>
-          </CardContent>
-        </Card>
+        <div className="glass-card rounded-2xl overflow-hidden p-0">
+          <div className="px-5 py-4">
+            <h2 className="text-sm font-semibold text-foreground/90 tracking-wide uppercase">Recent Activity</h2>
+          </div>
+          <div className="max-h-80 overflow-y-auto">
+            {recentActivity.map((log) => (<div key={log.id} className="glass-table-row px-5 py-3 flex items-center gap-3">
+                <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-emerald-500/20 to-teal-400/10 ring-1 ring-white/20">
+                  <Clock className="w-4 h-4 text-teal-700" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm text-foreground">
+                    <span className="font-medium">{log.userName}</span> {log.action.replace('_', ' ')}{' '}
+                    <span className="font-medium">{log.entityName}</span>
+                  </p>
+                  <p className="text-xs text-muted-foreground/70 font-medium mt-0.5">
+                    {new Date(log.timestamp).toLocaleString('en-IN', {
+                        day: 'numeric',
+                        month: 'short',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                    })}
+                  </p>
+                </div>
+              </div>))}
+          </div>
+        </div>
       </div>
 
       {/* Fourth Row */}
@@ -268,7 +279,7 @@ export default function Dashboard() {
             {amcRenewals.length > 0 ? (<div className="space-y-3">
                 {amcRenewals.map((amc) => {
                 const daysLeft = Math.ceil((new Date(amc.endDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
-                return (<div key={amc.id} className="flex items-center justify-between p-3 bg-amber-50 rounded-lg border border-amber-100">
+                return (<div key={amc.id} className="glass-table-row flex items-center justify-between px-4 py-3 rounded-xl">
                       <div>
                         <p className="font-medium text-sm">{amc.clientName}</p>
                         <p className="text-xs text-muted-foreground">{amc.equipment}</p>
@@ -296,7 +307,7 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              {technicianStatus.map((tech) => (<div key={tech.id} className="flex items-center justify-between p-3 bg-muted/40 rounded-lg border border-border/60">
+              {technicianStatus.map((tech) => (<div key={tech.id} className="glass-table-row flex items-center justify-between px-4 py-3 rounded-xl">
                   <div className="flex items-center gap-3">
                     <div className={cn("w-3 h-3 rounded-full", tech.status === 'available' ? 'bg-emerald-500' :
                 tech.status === 'on_job' ? 'bg-amber-500' :

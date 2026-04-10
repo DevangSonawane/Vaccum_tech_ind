@@ -71,13 +71,13 @@ export default function ClientDetail() {
             </div>
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="glass rounded-2xl p-1.5 flex gap-1.5">
           <Button variant="outline">
-            <Edit className="w-4 h-4 mr-2"/>
+            <Edit className="w-4 h-4 mr-2" />
             Edit
           </Button>
           <Button className="bg-teal-500 hover:bg-teal-600" onClick={() => navigate('/jobs/create')}>
-            <ClipboardList className="w-4 h-4 mr-2"/>
+            <ClipboardList className="w-4 h-4 mr-2" />
             Create Job
           </Button>
         </div>
@@ -85,7 +85,7 @@ export default function ClientDetail() {
 
       {/* Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="bg-white border">
+        <TabsList>
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="jobs">Jobs ({clientJobs.length})</TabsTrigger>
           <TabsTrigger value="quotations">Quotations ({clientQuotations.length})</TabsTrigger>

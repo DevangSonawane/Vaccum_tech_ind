@@ -16,10 +16,10 @@ const statusColors = {
     completed: 'bg-emerald-100 text-emerald-700',
     closed: 'bg-gray-100 text-gray-700',
 };
-const priorityColors = {
-    high: 'bg-red-100 text-red-700',
-    medium: 'bg-amber-100 text-amber-700',
-    low: 'bg-emerald-100 text-emerald-700',
+const priorityVariants = {
+    high: 'priority_high',
+    medium: 'priority_medium',
+    low: 'priority_low',
 };
 const statusSteps = ['raised', 'assigned', 'in_progress', 'completed', 'closed'];
 export default function JobDetail() {
@@ -63,7 +63,7 @@ export default function JobDetail() {
               <Badge className={cn(statusColors[job.status])}>
                 {job.status.replace('_', ' ').toUpperCase()}
               </Badge>
-              <Badge className={cn(priorityColors[job.priority])}>
+              <Badge variant={priorityVariants[job.priority]}>
                 {job.priority.toUpperCase()}
               </Badge>
             </div>
@@ -109,7 +109,7 @@ export default function JobDetail() {
 
       {/* Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="bg-white border">
+        <TabsList>
           <TabsTrigger value="details">Job Details</TabsTrigger>
           <TabsTrigger value="timeline">Timeline / Activity</TabsTrigger>
           <TabsTrigger value="reports">Service Reports ({jobReports.length})</TabsTrigger>
@@ -132,9 +132,9 @@ export default function JobDetail() {
                   </div>
                   <div>
                     <p className="text-sm text-gray-500">Priority</p>
-                    <Badge className={cn(priorityColors[job.priority])}>
-                      {job.priority.toUpperCase()}
-                    </Badge>
+                <Badge variant={priorityVariants[job.priority]}>
+                  {job.priority.toUpperCase()}
+                </Badge>
                   </div>
                 </div>
                 <div>

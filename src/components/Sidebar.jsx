@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
-import { LayoutDashboard, Users, Wrench, ClipboardList, FileText, Image, FileSpreadsheet, Calendar, Clock, Bell, Search, Settings, LogOut, ChevronRight, X, Cog, PanelLeftClose, PanelLeftOpen, } from 'lucide-react';
+import { LayoutDashboard, Users, Wrench, ClipboardList, FileText, Image, FileSpreadsheet, Calendar, Clock, Bell, Search, Settings, LogOut, ChevronRight, X, Layers, PanelLeftClose, PanelLeftOpen, } from 'lucide-react';
+import { LayoutGroup, motion, useReducedMotion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -49,10 +50,25 @@ export default function Sidebar({ isOpen, onClose }) {
   const location = useLocation();
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [navQuery, setNavQuery] = useState('');
+  const [isDesktop, setIsDesktop] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const saved = window.localStorage.getItem(COLLAPSE_STORAGE_KEY);
     setIsCollapsed(saved === 'true');
+  }, []);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktop(mediaQuery.matches);
+    update();
+    mediaQuery.addEventListener?.('change', update);
+    // Safari fallback
+    mediaQuery.addListener?.(update);
+    return () => {
+      mediaQuery.removeEventListener?.('change', update);
+      mediaQuery.removeListener?.(update);
+    };
   }, []);
 
   useEffect(() => {
@@ -85,6 +101,21 @@ export default function Sidebar({ isOpen, onClose }) {
     }
   };
 
+  const getNavIconGradient = (href) => {
+    if (href.startsWith('/dashboard')) return 'from-blue-500 to-cyan-400';
+    if (href.startsWith('/clients')) return 'from-violet-500 to-purple-400';
+    if (href.startsWith('/technicians')) return 'from-amber-500 to-orange-400';
+    if (href.startsWith('/jobs')) return 'from-sky-500 to-blue-400';
+    if (href.startsWith('/reports')) return 'from-emerald-500 to-teal-400';
+    if (href.startsWith('/gallery')) return 'from-pink-500 to-rose-400';
+    if (href.startsWith('/quotations')) return 'from-indigo-500 to-blue-400';
+    if (href.startsWith('/amc')) return 'from-teal-500 to-cyan-400';
+    if (href.startsWith('/attendance')) return 'from-orange-500 to-amber-400';
+    if (href.startsWith('/notifications')) return 'from-red-500 to-pink-400';
+    if (href.startsWith('/settings')) return 'from-slate-500 to-gray-400';
+    return 'from-slate-500 to-gray-400';
+  };
+
   const filteredSections = useMemo(() => {
     const query = navQuery.trim().toLowerCase();
     const sections = navSections
@@ -109,30 +140,36 @@ export default function Sidebar({ isOpen, onClose }) {
   }, [hasRole, navQuery]);
 
   return (
-    <aside
+    <motion.aside
       className={cn(
-        'fixed lg:static inset-y-0 left-0 z-50 text-sidebar-foreground transition-transform duration-300 ease-in-out flex flex-col',
+        'fixed lg:static inset-y-0 left-0 z-50 flex flex-col text-foreground sidebar-motion',
         'relative overflow-hidden',
-        'bg-sidebar/95 supports-[backdrop-filter]:bg-sidebar/85 backdrop-blur-3xl',
-        'border-r border-white/15 lg:border lg:border-white/15 lg:rounded-3xl',
-        'shadow-[0_10px_40px_rgb(0,0,0,0.18)] lg:shadow-[0_18px_60px_rgb(0,0,0,0.18)]',
-        'before:absolute before:inset-0 before:pointer-events-none before:bg-gradient-to-b before:from-sidebar-primary/6 before:via-transparent before:to-transparent',
-        'after:absolute after:inset-0 after:pointer-events-none after:bg-sidebar-accent/30',
+        'glass-sidebar',
+        'bg-[rgb(var(--glass-surface-rgb)/0.40)] supports-[backdrop-filter]:bg-[rgb(var(--glass-surface-rgb)/0.22)] supports-[backdrop-filter]:backdrop-blur-3xl supports-[backdrop-filter]:backdrop-saturate-200',
+        'border-r border-white/15 lg:border lg:border-white/15 lg:rounded-[32px]',
+        'shadow-[0_18px_70px_rgb(0,0,0,0.22)] lg:shadow-[0_28px_90px_rgb(0,0,0,0.28)]',
+        'before:absolute before:inset-0 before:pointer-events-none before:bg-[radial-gradient(ellipse_90%_70%_at_10%_0%,hsl(var(--primary)/0.18),transparent_52%),radial-gradient(ellipse_70%_60%_at_95%_0%,hsl(var(--sidebar-background)/0.10),transparent_46%)]',
+        'after:absolute after:inset-0 after:pointer-events-none after:bg-gradient-to-b after:from-white/6 after:via-transparent after:to-transparent',
         isCollapsed ? 'w-20' : 'w-72',
-        isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        'lg:translate-x-0'
       )}
+      initial={false}
+      animate={{
+        x: isDesktop ? '0%' : (isOpen ? '0%' : '-100%'),
+      }}
+      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.56, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="absolute inset-0 pointer-events-none opacity-60 mix-blend-overlay bg-[radial-gradient(circle_at_20%_0%,rgba(255,255,255,0.25),transparent_45%),radial-gradient(circle_at_90%_10%,rgba(14,165,233,0.18),transparent_35%)]" />
+      <div className="absolute inset-0 pointer-events-none opacity-50 mix-blend-overlay bg-[radial-gradient(circle_at_20%_0%,rgba(255,255,255,0.18),transparent_45%),radial-gradient(circle_at_90%_10%,rgba(14,165,233,0.14),transparent_35%)]" />
       {/* Logo Section */}
-      <div className={cn('relative h-16 flex items-center border-b border-white/10', isCollapsed ? 'px-3' : 'px-6')}>
+      <div className={cn('relative h-16 flex items-center', isCollapsed ? 'px-3 justify-center' : 'px-5')}>
         <div className={cn('flex items-center gap-3 min-w-0', isCollapsed && 'w-full justify-center')}>
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sidebar-primary to-teal-400 flex items-center justify-center shadow-sm">
-            <Cog className="w-6 h-6 text-white" />
+          <div className={cn("w-10 h-10 rounded-2xl flex items-center justify-center", "bg-gradient-to-br from-sidebar-primary to-teal-400", "shadow-[0_0_16px_hsl(205,80%,70%,0.40)]", "ring-1 ring-white/20")}>
+            <Layers className="w-6 h-6 text-white drop-shadow-sm" />
           </div>
 	          {!isCollapsed && (
 	            <div className="min-w-0">
-	              <h1 className="font-bold text-lg leading-tight truncate text-white">VDT India</h1>
-	              <p className="text-xs text-white/70 truncate">Service Management</p>
+	              <h1 className="font-bold text-lg leading-tight truncate text-foreground">VDT India</h1>
+	              <p className="text-xs text-muted-foreground truncate">Service Management</p>
 	            </div>
 	          )}
         </div>
@@ -143,7 +180,7 @@ export default function Sidebar({ isOpen, onClose }) {
             variant="ghost"
             size="icon-sm"
             onClick={() => setIsCollapsed((v) => !v)}
-            className="hidden lg:inline-flex hover:bg-white/10"
+            className="hidden lg:inline-flex glass-button rounded-xl hover:bg-white/10"
             aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {isCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
@@ -153,7 +190,7 @@ export default function Sidebar({ isOpen, onClose }) {
             variant="ghost"
             size="icon-sm"
             onClick={onClose}
-            className="lg:hidden hover:bg-white/10"
+            className="lg:hidden glass-button rounded-xl hover:bg-white/10"
             aria-label="Close sidebar"
           >
             <X className="w-4 h-4" />
@@ -163,27 +200,33 @@ export default function Sidebar({ isOpen, onClose }) {
 
       {/* Quick Nav Search */}
       {!isCollapsed && (
-        <div className="relative px-4 py-3">
-	          <div className="relative">
-	            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/60" />
-	            <input
-	              value={navQuery}
-	              onChange={(e) => setNavQuery(e.target.value)}
-	              placeholder="Search navigation…"
-	              className="w-full h-10 rounded-2xl border border-white/12 bg-white/10 supports-[backdrop-filter]:bg-white/6 supports-[backdrop-filter]:backdrop-blur-xl px-10 text-sm text-white placeholder:text-white/50 outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring/50"
-	            />
-	          </div>
-	        </div>
+        <div className="relative px-4 pb-3">
+          <div className="glass rounded-2xl px-3 py-2">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <input
+                value={navQuery}
+                onChange={(e) => setNavQuery(e.target.value)}
+                placeholder="Search…"
+                className="glass-input w-full h-10 rounded-2xl px-10 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              />
+            </div>
+          </div>
+        </div>
 	      )}
 
       {/* Navigation */}
-      <nav className={cn('relative flex-1 overflow-y-auto py-4', isCollapsed ? 'px-2' : 'px-3')}>
-        {filteredSections.map((section) => (
-	          <div key={section.title} className="mb-6">
+      <nav className={cn('relative flex-1 overflow-y-auto', isCollapsed ? 'px-2 py-3' : 'px-3 pb-3')}>
+        <LayoutGroup id="sidebar-nav">
+          {filteredSections.map((section) => (
+	          <div key={section.title} className="mb-3">
 	            {!isCollapsed && (
-	              <h3 className="px-3 text-xs font-semibold text-white/60 uppercase tracking-wider mb-2">
-	                {section.title}
-	              </h3>
+	              <div className="px-3 py-2 flex items-center justify-between">
+	                <h3 className="text-[11px] font-semibold text-muted-foreground/80 uppercase tracking-widest">
+	                  {section.title}
+	                </h3>
+	                <div className="h-px flex-1 ml-3 bg-gradient-to-r from-foreground/12 via-foreground/8 to-transparent" />
+	              </div>
 	            )}
             <ul className={cn('space-y-1', isCollapsed && 'flex flex-col items-stretch')}>
               {section.items.map((item) => {
@@ -194,29 +237,66 @@ export default function Sidebar({ isOpen, onClose }) {
                   <NavLink
                     to={item.href}
                     onClick={onClose}
+                    data-active={isActive ? "true" : "false"}
                     className={cn(
-                      'group relative flex items-center gap-3 rounded-xl text-sm font-medium transition-all',
-                      isCollapsed ? 'px-3 py-3 justify-center' : 'px-3 py-2.5',
+                      'nav-bubbles group relative flex items-center gap-3 text-sm font-medium transition-all',
+                      'supports-[backdrop-filter]:backdrop-blur-sm',
+                      '[&>*]:relative [&>*]:z-10',
+                      'motion-reduce:transition-none',
+                      isCollapsed ? 'px-2 py-2.5 justify-center rounded-2xl' : 'px-3 py-2.5 rounded-2xl',
 	                      isActive
-	                        ? 'border border-white/18 bg-white/12 supports-[backdrop-filter]:bg-white/8 supports-[backdrop-filter]:backdrop-blur-xl text-white shadow-sm ring-1 ring-white/10 before:absolute before:left-1 before:top-1 before:bottom-1 before:w-1 before:rounded-full before:bg-gradient-to-b before:from-sidebar-primary before:to-teal-400 after:absolute after:inset-0 after:rounded-xl after:bg-gradient-to-r after:from-sidebar-primary/12 after:to-transparent after:opacity-100'
-	                        : 'text-white/90 hover:bg-white/10 hover:text-white hover:ring-1 hover:ring-white/10'
+	                        ? 'text-foreground'
+	                        : 'text-foreground/70 hover:bg-[rgb(var(--glass-surface-rgb)/0.16)] hover:text-foreground transition-all duration-150'
 	                    )}
 	                  >
-                    <item.icon
-                      className={cn(
-                        'w-5 h-5 flex-shrink-0',
-	                        isActive
-	                          ? 'text-white drop-shadow-sm'
-	                          : 'text-white/70 group-hover:text-white'
-	                      )}
-	                    />
+                    {!isCollapsed && isActive && (<motion.div layoutId="sidebar-active-pill" className={cn("absolute inset-0 rounded-2xl", "bg-[rgb(var(--glass-surface-rgb)/0.30)] border border-white/22", "shadow-[0_10px_34px_rgb(0,0,0,0.26),inset_0_1px_0_rgb(255,255,255,0.22)]", "supports-[backdrop-filter]:backdrop-blur-xl")} transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.52, ease: [0.16, 1, 0.3, 1] }}>
+                      <span className="absolute left-2 top-2 bottom-2 w-0.5 rounded-full bg-gradient-to-b from-sidebar-primary to-teal-400 shadow-[0_0_10px_hsl(205,80%,70%,0.70)]" />
+                    </motion.div>)}
+                    {isCollapsed ? (
+                      <div
+                        className={cn(
+                          'w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0',
+                          'bg-gradient-to-br',
+                          getNavIconGradient(item.href),
+                          'shadow-[0_4px_14px_rgb(0,0,0,0.20),inset_0_1px_0_rgb(255,255,255,0.25)]',
+                          'ring-1 ring-white/20'
+                        )}
+                      >
+                        <item.icon
+                          className={cn(
+                            'w-5 h-5 text-white',
+                            isActive && 'drop-shadow-[0_0_6px_rgb(255,255,255,0.60)]'
+                          )}
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className={cn(
+                          'w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0',
+                          'glass-button',
+                          'bg-white/6 border-white/10 shadow-[0_6px_18px_rgb(0,0,0,0.20),inset_0_1px_0_rgb(255,255,255,0.20)]',
+                          isActive && 'bg-white/10 border-white/18'
+                        )}
+                      >
+                        <item.icon
+                          className={cn(
+                            'w-5 h-5',
+                            isActive
+                              ? 'text-foreground drop-shadow-[0_0_6px_rgb(255,255,255,0.45)]'
+                              : 'text-foreground/70 group-hover:text-foreground'
+                          )}
+                        />
+                      </div>
+                    )}
                     {!isCollapsed && (
                       <>
                         <span className="flex-1">{item.label}</span>
                         {item.badge && (
-                          <Badge className="bg-red-500 text-white text-xs px-1.5 py-0">{item.badge}</Badge>
+                          <Badge className="bg-red-500/90 text-white text-xs px-1.5 py-0 backdrop-blur-sm ring-2 ring-white/20 border-0 shadow-none">
+                            {item.badge}
+                          </Badge>
                         )}
-                        {isActive && <ChevronRight className="w-4 h-4 text-white/80" />}
+                        {isActive && <ChevronRight className="w-4 h-4 text-foreground/60" />}
                       </>
                     )}
                   </NavLink>
@@ -238,53 +318,66 @@ export default function Sidebar({ isOpen, onClose }) {
                 );
               })}
             </ul>
+
+            {!isCollapsed && (
+              <div className="px-3 py-3">
+                <div className="h-px w-full bg-gradient-to-r from-transparent via-foreground/10 to-transparent" />
+              </div>
+            )}
           </div>
         ))}
+        </LayoutGroup>
       </nav>
 
       {/* User Section */}
       {user && (
-        <div className="border-t border-white/10 p-4">
-          <div className={cn('flex items-center gap-3', isCollapsed ? 'justify-center' : 'mb-3')}>
-            <Avatar className="w-10 h-10 bg-sidebar-primary">
-              <AvatarFallback className="bg-sidebar-primary text-white font-semibold">
-                {user.name.split(' ').map((n) => n[0]).join('')}
-              </AvatarFallback>
-            </Avatar>
-	            {!isCollapsed && (
-	              <div className="flex-1 min-w-0">
-	                <p className="text-sm font-medium text-white truncate">{user.name}</p>
-	                <Badge className={cn('text-xs mt-0.5', getRoleBadgeColor(user.role))}>
-	                  {getRoleLabel(user.role)}
-	                </Badge>
-	              </div>
-	            )}
+        <div className="relative px-3 pb-3">
+          <div className="px-3 pt-1">
+            <div className="h-px w-full bg-gradient-to-r from-transparent via-foreground/12 to-transparent" />
           </div>
 
-          {isCollapsed ? (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" onClick={logout} className="w-full mt-3 hover:bg-white/10">
-                  <LogOut className="w-4 h-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="right" sideOffset={10}>
+          <div className={cn("relative m-3 p-3 rounded-3xl bg-white/8 border border-white/12 supports-[backdrop-filter]:backdrop-blur-sm", isCollapsed && "p-2")}>
+            <div className={cn('flex items-center gap-3', isCollapsed ? 'justify-center' : 'mb-3')}>
+              <Avatar className="w-10 h-10 bg-sidebar-primary">
+                <AvatarFallback className="bg-sidebar-primary text-white font-semibold">
+                  {user.name.split(' ').map((n) => n[0]).join('')}
+                </AvatarFallback>
+              </Avatar>
+              {!isCollapsed && (
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-foreground truncate">{user.name}</p>
+                  <Badge className={cn('text-xs mt-0.5', getRoleBadgeColor(user.role))}>
+                    {getRoleLabel(user.role)}
+                  </Badge>
+                </div>
+              )}
+            </div>
+
+            {isCollapsed ? (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon" onClick={logout} className="glass-button rounded-xl w-full hover:bg-white/10">
+                    <LogOut className="w-4 h-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="right" sideOffset={10}>
+                  Sign Out
+                </TooltipContent>
+              </Tooltip>
+            ) : (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={logout}
+                className="glass-button rounded-xl w-full justify-start text-foreground/70 hover:text-foreground hover:bg-[rgb(var(--glass-surface-rgb)/0.16)]"
+              >
+                <LogOut className="w-4 h-4 mr-2" />
                 Sign Out
-              </TooltipContent>
-            </Tooltip>
-          ) : (
-	            <Button
-	              variant="ghost"
-	              size="sm"
-	              onClick={logout}
-	              className="w-full justify-start text-white/80 hover:text-white hover:bg-white/10"
-	            >
-	              <LogOut className="w-4 h-4 mr-2" />
-	              Sign Out
-	            </Button>
-          )}
+              </Button>
+            )}
+          </div>
         </div>
       )}
-    </aside>
+    </motion.aside>
   );
 }

@@ -15,9 +15,9 @@ function TooltipTrigger({ ...props }) {
 }
 function TooltipContent({ className, sideOffset = 0, children, ...props }) {
     return (<TooltipPrimitive.Portal>
-      <TooltipPrimitive.Content data-slot="tooltip-content" sideOffset={sideOffset} className={cn("glass-popover text-popover-foreground animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-xl px-3 py-1.5 text-xs text-balance supports-[backdrop-filter]:backdrop-blur-xl", className)} {...props}>
+      <TooltipPrimitive.Content data-slot="tooltip-content" sideOffset={sideOffset} className={cn("glass-popover", "z-[120] rounded-xl px-3 py-1.5 text-xs text-foreground", "animate-in fade-in-0 zoom-in-95 duration-100", className)} {...props}>
         {children}
-        <TooltipPrimitive.Arrow className="fill-white/20 z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px]"/>
+        <TooltipPrimitive.Arrow className="fill-white/20 z-[120] size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px]"/>
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>);
 }

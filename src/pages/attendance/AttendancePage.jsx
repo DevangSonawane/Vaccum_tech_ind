@@ -60,7 +60,7 @@ export default function AttendancePage() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="bg-white border">
+        <TabsList>
           <TabsTrigger value="mark">Mark Attendance</TabsTrigger>
           <TabsTrigger value="monthly">Monthly View</TabsTrigger>
           <TabsTrigger value="reports">Reports</TabsTrigger>
@@ -85,7 +85,7 @@ export default function AttendancePage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {technicianAttendance.map((tech) => (<tr key={tech.id} className="border-b hover:bg-gray-50">
+                    {technicianAttendance.map((tech) => (<tr key={tech.id} className="glass-table-row">
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-3">
                             <div className="w-10 h-10 bg-teal-500 rounded-full flex items-center justify-center">

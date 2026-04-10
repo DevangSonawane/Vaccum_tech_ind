@@ -11,7 +11,7 @@ export default function AppearancePage() {
       </div>
 
       <Card>
-        <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <CardContent className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="text-sm font-semibold text-foreground">Surface Style</p>
             <p className="text-sm text-muted-foreground mt-1">
@@ -30,7 +30,7 @@ export default function AppearancePage() {
             </p>
           </CardContent>
         </Card>
-        <div className="glass-card rounded-xl p-6 hover-lift">
+        <div className="glass-card rounded-xl px-5 py-4 mb-2 flex flex-col justify-between hover-lift">
           <p className="text-sm font-semibold text-foreground">Preview Panel</p>
           <p className="text-sm text-muted-foreground mt-1">
             Uses the same surface tokens as the rest of the UI.
